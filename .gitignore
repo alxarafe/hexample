@@ -1,0 +1,10 @@
+/vendor/
+/data/*.json
+/data/*.sqlite
+/.phpunit.result.cache
+/docker/etc/nginx/log/
+/docker/etc/php/log/
+.idea/
+.vscode/
+*.swp
+*.swo

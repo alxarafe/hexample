@@ -1,0 +1,36 @@
+networks:
+    hexample_network:
+        name: hexample_network
+
+services:
+    # ── PHP-FPM ──────────────────────────────────────────
+    hexample_php:
+        container_name: ${PHP_CONTAINER}
+        restart: ${RESTART}
+        env_file: ".env"
+        build:
+            dockerfile: ${PHP_CONFIG_DIRECTORY}/Dockerfile
+            context: .
+            args:
+                - USER_ID=${USER_ID}
+                - GROUP_ID=${GROUP_ID}
+        networks:
+            - hexample_network
+        user: "${USER_ID}:${GROUP_ID}"
+        volumes:
+            - "${CODE_DIRECTORY}:/var/www/html:rw"
+
+    # ── Nginx ────────────────────────────────────────────
+    hexample_nginx:
+        image: nginx:alpine
+        container_name: ${NGINX_CONTAINER}
+        restart: ${RESTART}
+        ports:
+            - "${HTTP_PORT}:80"
+        networks:
+            - hexample_network
+        volumes:
+            - "${CODE_DIRECTORY}:/var/www/html:rw"
+            - "./etc/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro"
+        depends_on:
+            - hexample_php
