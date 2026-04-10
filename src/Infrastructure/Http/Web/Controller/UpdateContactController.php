@@ -9,11 +9,13 @@ use App\Application\GetContact\GetContactQuery;
 use App\Application\UpdateContact\UpdateContactCommand;
 use App\Application\UpdateContact\UpdateContactHandler;
 use App\Domain\Contact\ContactRepository;
+use App\Domain\Event\EventDispatcher;
 
 class UpdateContactController
 {
     public function __construct(
         private ContactRepository $repository,
+        private EventDispatcher $dispatcher,
     ) {}
 
     public function handle(?int $id): void
@@ -46,7 +48,7 @@ class UpdateContactController
             addresses: $this->parseAddresses(),
         );
 
-        $handler = new UpdateContactHandler($this->repository);
+        $handler = new UpdateContactHandler($this->repository, $this->dispatcher);
         $handler->handle($command);
 
         header("Location: index.php?action=show&id={$id}");

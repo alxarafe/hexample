@@ -15,6 +15,7 @@ use App\Application\ListContacts\ListContactsQuery;
 use App\Application\UpdateContact\UpdateContactCommand;
 use App\Application\UpdateContact\UpdateContactHandler;
 use App\Domain\Contact\ContactRepository;
+use App\Domain\Event\EventDispatcher;
 
 /**
  * Controlador API REST para contactos.
@@ -26,6 +27,7 @@ class ContactApiController
 {
     public function __construct(
         private ContactRepository $repository,
+        private EventDispatcher $dispatcher,
     ) {}
 
     /**
@@ -76,7 +78,7 @@ class ContactApiController
             addresses: $data['addresses'] ?? [],
         );
 
-        $handler = new CreateContactHandler($this->repository);
+        $handler = new CreateContactHandler($this->repository, $this->dispatcher);
         $id = $handler->handle($command);
 
         http_response_code(201);
@@ -104,7 +106,7 @@ class ContactApiController
             addresses: $data['addresses'] ?? [],
         );
 
-        $handler = new UpdateContactHandler($this->repository);
+        $handler = new UpdateContactHandler($this->repository, $this->dispatcher);
         $handler->handle($command);
 
         return ['message' => 'Contacto actualizado'];
@@ -117,7 +119,7 @@ class ContactApiController
      */
     public function delete(?int $id): array
     {
-        $handler = new DeleteContactHandler($this->repository);
+        $handler = new DeleteContactHandler($this->repository, $this->dispatcher);
         $handler->handle(new DeleteContactCommand($id));
 
         return ['message' => 'Contacto eliminado'];

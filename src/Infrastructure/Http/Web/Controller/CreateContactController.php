@@ -7,11 +7,13 @@ namespace App\Infrastructure\Http\Web\Controller;
 use App\Application\CreateContact\CreateContactCommand;
 use App\Application\CreateContact\CreateContactHandler;
 use App\Domain\Contact\ContactRepository;
+use App\Domain\Event\EventDispatcher;
 
 class CreateContactController
 {
     public function __construct(
         private ContactRepository $repository,
+        private EventDispatcher $dispatcher,
     ) {}
 
     public function handle(): void
@@ -41,7 +43,7 @@ class CreateContactController
             addresses: $this->parseAddresses(),
         );
 
-        $handler = new CreateContactHandler($this->repository);
+        $handler = new CreateContactHandler($this->repository, $this->dispatcher);
         $id = $handler->handle($command);
 
         header("Location: index.php?action=show&id={$id}");

@@ -112,3 +112,14 @@ class ContactNotFoundException extends \RuntimeException
 
 La infraestructura (controlador web o API) decidirá cómo mostrar
 este error: como un 404 HTTP, un mensaje en pantalla, etc.
+
+## Eventos de dominio
+
+Los agregados pueden registrar **eventos de dominio** cuando ocurre algo
+relevante. Por ejemplo, al crear un contacto se registra `ContactCreated`,
+y al renombrarlo se registra `ContactRenamed`.
+
+Estos eventos permiten desacoplar el dominio de las reacciones
+(enviar emails, auditar, etc.) usando el patrón Record-Release-Dispatch.
+
+➡ Para más detalle, consulta el [Capítulo 8 — Eventos de Dominio](08-eventos-de-dominio.md).

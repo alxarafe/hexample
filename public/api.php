@@ -19,5 +19,5 @@ require_once __DIR__ . '/../bootstrap.php';
 
 $GLOBALS['config'] = $config;
 
-$router = new \App\Infrastructure\Http\Api\ApiRouter($repository);
+$router = new \App\Infrastructure\Http\Api\ApiRouter($repository, $dispatcher);
 $router->dispatch();

@@ -86,3 +86,19 @@ Observa que el handler:
 2. **Reutilizable**: el mismo handler sirve para web, API, CLI, etc.
 3. **Clara**: cada archivo tiene UNA responsabilidad.
 4. **Documentadora**: la lista de handlers ES la lista de "cosas que hace la aplicación".
+
+## Despacho de eventos
+
+Los handlers que mutan estado (crear, actualizar, eliminar) también
+se encargan de **despachar los eventos de dominio** acumulados por
+el agregado. Esto se hace **después** de persistir:
+
+```php
+$id = $this->repository->save($contact);
+$this->dispatcher->dispatch(...$contact->releaseEvents());
+```
+
+El `EventDispatcher` es un segundo puerto que recibe el handler
+por inyección de dependencias, al igual que el repositorio.
+
+➡ Para más detalle, consulta el [Capítulo 8 — Eventos de Dominio](08-eventos-de-dominio.md).

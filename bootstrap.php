@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /**
- * Bootstrap — Inicialización y construcción del repositorio.
+ * Bootstrap — Inicialización y construcción de dependencias.
  *
- * Carga la configuración y crea la instancia del repositorio
- * según la opción seleccionada en config.php.
+ * Carga la configuración y crea las instancias del repositorio
+ * y del dispatcher de eventos según la configuración.
  *
  * Este archivo es incluido por ambos front controllers (index.php y api.php).
  */
@@ -14,8 +14,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/vendor/autoload.php';
 
 use App\Domain\Contact\ContactRepository;
+use App\Domain\Event\EventDispatcher;
 use App\Infrastructure\Persistence\Sqlite\SqliteContactRepository;
 use App\Infrastructure\Persistence\Json\JsonContactRepository;
+use App\Infrastructure\Event\InMemoryEventDispatcher;
+use App\Application\EventSubscriber\LogContactActivity;
 
 $config = require __DIR__ . '/config.php';
 
@@ -65,5 +68,31 @@ function createJsonRepository(array $config): JsonContactRepository
     return new JsonContactRepository($config['json_path']);
 }
 
+/**
+ * Crea el dispatcher de eventos y registra los suscriptores.
+ *
+ * CONCEPTO CLAVE — Composición en el bootstrap:
+ * Aquí es donde "cableamos" los suscriptores con el dispatcher.
+ * Es el único lugar donde se conocen las implementaciones concretas.
+ *
+ * Para añadir una nueva reacción a un evento (ej: enviar email),
+ * solo hay que registrar un nuevo suscriptor aquí.
+ * NO hace falta tocar el dominio ni los handlers.
+ */
+function createEventDispatcher(): InMemoryEventDispatcher
+{
+    $dispatcher = new InMemoryEventDispatcher();
+
+    // Suscriptor global: registra TODOS los eventos en un log.
+    // El "*" indica que se suscribe a todos los tipos de evento.
+    $logPath = __DIR__ . '/data/events.log';
+    $dispatcher->subscribe('*', new LogContactActivity($logPath));
+
+    return $dispatcher;
+}
+
 /** @var ContactRepository $repository */
 $repository = createRepository($config);
+
+/** @var EventDispatcher $dispatcher */
+$dispatcher = createEventDispatcher();

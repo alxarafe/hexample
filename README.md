@@ -153,6 +153,7 @@ Consulta la [documentación didáctica completa](doc/) en español:
 5. [Capa de Infraestructura](doc/05-capa-de-infraestructura.md)
 6. [Docker y Despliegue](doc/06-docker-y-despliegue.md)
 7. [Ventajas y Conclusiones](doc/07-ventajas-y-conclusiones.md)
+8. [Eventos de Dominio](doc/08-eventos-de-dominio.md)
 
 ## 📋 Licencia
 

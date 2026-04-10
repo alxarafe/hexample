@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Domain\Contact;
 
+use App\Domain\Contact\Event\ContactCreated;
+use App\Domain\Contact\Event\ContactRenamed;
+use App\Domain\Event\RecordsEvents;
+
 /**
  * Entidad raíz del agregado Contacto.
  *
@@ -19,6 +23,8 @@ namespace App\Domain\Contact;
  */
 class Contact
 {
+    use RecordsEvents;
+
     /** @var Phone[] */
     private array $phones = [];
 
@@ -39,6 +45,13 @@ class Contact
         $this->assertNameNotEmpty($name);
         $this->createdAt ??= date('Y-m-d H:i:s');
         $this->updatedAt ??= date('Y-m-d H:i:s');
+
+        // Registrar evento solo al CREAR un contacto nuevo (id = null).
+        // Cuando se rehidrata desde BD (fromArray pasa un id),
+        // NO se debe generar evento: no es una acción nueva.
+        if ($this->id === null) {
+            $this->recordEvent(new ContactCreated($this->name, $this->surname));
+        }
     }
 
     public string $fullName {
@@ -116,9 +129,12 @@ class Contact
     public function rename(string $name, string $surname = ''): void
     {
         $this->assertNameNotEmpty($name);
-        $this->name    = $name;
-        $this->surname = $surname;
+        $oldFullName    = $this->fullName;
+        $this->name     = $name;
+        $this->surname  = $surname;
         $this->touch();
+
+        $this->recordEvent(new ContactRenamed($this->id, $oldFullName, $this->fullName));
     }
 
     public function updateNotes(string $notes): void

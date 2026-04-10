@@ -75,6 +75,9 @@ Ningún adaptador puede saltarse estas reglas.
 | **Caso de uso** | Operación que la aplicación ofrece | `CreateContactHandler` |
 | **Command** | DTO que describe una intención | `CreateContactCommand` |
 | **Query** | DTO que solicita información | `ListContactsQuery` |
+| **Evento de dominio** | Hecho que ya ocurrió | `ContactCreated` |
+| **EventDispatcher** | Puerto para despachar eventos | `InMemoryEventDispatcher` |
+| **Suscriptor** | Reacción a un evento | `LogContactActivity` |
 
 ## Para seguir aprendiendo
 

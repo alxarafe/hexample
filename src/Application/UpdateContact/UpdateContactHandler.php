@@ -9,11 +9,13 @@ use App\Domain\Contact\Contact;
 use App\Domain\Contact\ContactRepository;
 use App\Domain\Contact\Email;
 use App\Domain\Contact\Phone;
+use App\Domain\Event\EventDispatcher;
 
 class UpdateContactHandler
 {
     public function __construct(
         private ContactRepository $repository,
+        private EventDispatcher $dispatcher,
     ) {}
 
     public function handle(UpdateContactCommand $command): void
@@ -53,5 +55,8 @@ class UpdateContactHandler
 
         // 4. Persistir los cambios
         $this->repository->save($contact);
+
+        // 5. Despachar eventos de dominio acumulados
+        $this->dispatcher->dispatch(...$contact->releaseEvents());
     }
 }

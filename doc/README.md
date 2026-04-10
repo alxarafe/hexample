@@ -14,6 +14,7 @@ y su implementación en este proyecto.
 | 5 | [Capa de Infraestructura](05-capa-de-infraestructura.md) | Adaptadores de entrada/salida, intercambiabilidad |
 | 6 | [Docker y Despliegue](06-docker-y-despliegue.md) | Contenedores, configuración, ejecución |
 | 7 | [Ventajas y Conclusiones](07-ventajas-y-conclusiones.md) | Resumen de ventajas, cuándo usar, conceptos clave |
+| 8 | [Eventos de Dominio](08-eventos-de-dominio.md) | Domain Events, patrón Record-Release-Dispatch, suscriptores |
 
 ## Orden de lectura recomendado
 

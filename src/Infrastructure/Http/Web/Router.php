@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Http\Web;
 
 use App\Domain\Contact\ContactRepository;
+use App\Domain\Event\EventDispatcher;
 
 /**
  * Router web sencillo basado en query string.
@@ -19,6 +20,7 @@ class Router
 {
     public function __construct(
         private ContactRepository $repository,
+        private EventDispatcher $dispatcher,
     ) {}
 
     public function dispatch(): void
@@ -30,9 +32,9 @@ class Router
             match ($action) {
                 'list'   => (new Controller\ListContactsController($this->repository))->handle(),
                 'show'   => (new Controller\ShowContactController($this->repository))->handle($id),
-                'create' => (new Controller\CreateContactController($this->repository))->handle(),
-                'edit'   => (new Controller\UpdateContactController($this->repository))->handle($id),
-                'delete' => (new Controller\DeleteContactController($this->repository))->handle($id),
+                'create' => (new Controller\CreateContactController($this->repository, $this->dispatcher))->handle(),
+                'edit'   => (new Controller\UpdateContactController($this->repository, $this->dispatcher))->handle($id),
+                'delete' => (new Controller\DeleteContactController($this->repository, $this->dispatcher))->handle($id),
                 default  => (new Controller\ListContactsController($this->repository))->handle(),
             };
         } catch (\App\Domain\Contact\ContactNotFoundException $e) {

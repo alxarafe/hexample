@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Http\Api;
 
 use App\Domain\Contact\ContactRepository;
+use App\Domain\Event\EventDispatcher;
 
 /**
  * Router API REST.
@@ -23,6 +24,7 @@ class ApiRouter
 {
     public function __construct(
         private ContactRepository $repository,
+        private EventDispatcher $dispatcher,
     ) {}
 
     public function dispatch(): void
@@ -33,7 +35,7 @@ class ApiRouter
         $id     = isset($_GET['id']) ? (int) $_GET['id'] : null;
 
         try {
-            $controller = new Controller\ContactApiController($this->repository);
+            $controller = new Controller\ContactApiController($this->repository, $this->dispatcher);
 
             $result = match ($action) {
                 'list'   => $controller->list(),

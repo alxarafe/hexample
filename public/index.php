@@ -21,5 +21,5 @@ require_once __DIR__ . '/../bootstrap.php';
 
 $GLOBALS['config'] = $config;
 
-$router = new \App\Infrastructure\Http\Web\Router($repository);
+$router = new \App\Infrastructure\Http\Web\Router($repository, $dispatcher);
 $router->dispatch();
