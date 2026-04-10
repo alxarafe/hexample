@@ -33,7 +33,7 @@ docker/
 ├── .env                   Variables de entorno
 └── etc/
     ├── php/
-    │   ├── Dockerfile     PHP 8.2-FPM + PDO SQLite + Composer
+    │   ├── Dockerfile     PHP 8.5-FPM + PDO SQLite + Composer
     │   └── php.ini        Configuración PHP
     └── nginx/
         └── default.conf   Virtual host Nginx

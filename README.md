@@ -57,7 +57,7 @@ hexample/
 ├── database/             Schema SQL
 ├── data/                 Datos de SQLite y JSON (generados)
 ├── docker/               Configuración Docker
-└── docs/                 Documentación didáctica
+└── doc/                 Documentación didáctica
 ```
 
 ## 🚀 Puesta en marcha
@@ -144,15 +144,15 @@ php vendor/bin/phpunit --testsuite=Integration
 
 ## 📚 Documentación
 
-Consulta la [documentación didáctica completa](docs/) en español:
+Consulta la [documentación didáctica completa](doc/) en español:
 
-1. [¿Qué es la Arquitectura Hexagonal?](docs/01-que-es-arquitectura-hexagonal.md)
-2. [Estructura del Proyecto](docs/02-estructura-del-proyecto.md)
-3. [Capa de Dominio](docs/03-capa-de-dominio.md)
-4. [Capa de Aplicación](docs/04-capa-de-aplicacion.md)
-5. [Capa de Infraestructura](docs/05-capa-de-infraestructura.md)
-6. [Docker y Despliegue](docs/06-docker-y-despliegue.md)
-7. [Ventajas y Conclusiones](docs/07-ventajas-y-conclusiones.md)
+1. [¿Qué es la Arquitectura Hexagonal?](doc/01-que-es-arquitectura-hexagonal.md)
+2. [Estructura del Proyecto](doc/02-estructura-del-proyecto.md)
+3. [Capa de Dominio](doc/03-capa-de-dominio.md)
+4. [Capa de Aplicación](doc/04-capa-de-aplicacion.md)
+5. [Capa de Infraestructura](doc/05-capa-de-infraestructura.md)
+6. [Docker y Despliegue](doc/06-docker-y-despliegue.md)
+7. [Ventajas y Conclusiones](doc/07-ventajas-y-conclusiones.md)
 
 ## 📋 Licencia
 

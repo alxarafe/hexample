@@ -53,7 +53,7 @@ Esto significa que:
 | `database/` | Schemas SQL |
 | `data/` | Archivos generados (SQLite, JSON) |
 | `tests/` | Tests PHPUnit |
-| `docs/` | Esta documentación |
+| `doc/` | Esta documentación |
 | `docker/` | Configuración Docker |
 
 ## Flujo de una petición

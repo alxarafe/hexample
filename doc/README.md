@@ -1,4 +1,4 @@
-# 📚 docs/ — Documentación Didáctica
+# 📚 doc/ — Documentación Didáctica
 
 Documentación completa en español sobre la arquitectura hexagonal
 y su implementación en este proyecto.
